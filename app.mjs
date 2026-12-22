@@ -75,6 +75,39 @@ function draw() {
     ctx.stroke()
   })
 }
+// Accept only bounded numeric settings, in the same order as the controls.
+const params = new URLSearchParams(location.search)
+inputs.forEach((input, i) => {
+  const value = params.get('p' + i)
+  if (
+    value !== null &&
+    /^\d+$/.test(value) &&
+    +value >= +input.min &&
+    +value <= +input.max
+  )
+    input.value = value
+})
+const face = document.querySelector('#replay select')
+if ([...face.options].some((option) => option.value === params.get('size')))
+  face.value = params.get('size')
+face.dispatchEvent(new Event("change"))
+function saveScenario() {
+  const url = new URL(location.href)
+  inputs.forEach((input, i) => url.searchParams.set('p' + i, input.value))
+  url.searchParams.set('size', face.value)
+  history.replaceState(null, '', url)
+}
+face.addEventListener('change', saveScenario)
+document.querySelector('#copy').onclick = async (e) => {
+  saveScenario()
+  try {
+    await navigator.clipboard.writeText(location.href)
+    e.target.textContent = 'Copied'
+    setTimeout(() => (e.target.textContent = 'Copy scenario link'), 1800)
+  } catch {
+    prompt('Copy this scenario URL', location.href)
+  }
+}
 function update() {
   const args = inputs
     .map((el) => (el.previousElementSibling.value = +el.value))
@@ -94,9 +127,14 @@ function update() {
     .join('')
   draw()
 }
-inputs.forEach((el) => (el.oninput = update))
+inputs.forEach((el) => {
+  el.oninput = update
+  el.onchange = saveScenario
+})
 $('#reset').onclick = () => {
   inputs.forEach((el) => (el.value = el.defaultValue))
+  face.value = '100000'
+  face.dispatchEvent(new Event('change'))
   update()
 }
 $('#csv').onclick = () => {
