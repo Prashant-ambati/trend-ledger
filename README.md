@@ -1,5 +1,9 @@
 # Trend Ledger
 
+[Explore the C++ replay](https://prashant-ambati.github.io/trend-ledger/#replay) · [Native code and benchmark](native/)
+
+**How much does chasing momentum cost?** At 250 ms delay, mean cost rises from 0.350 to 3.386 basis points as order face increases from $10,000 to $1 million. Each scenario contains 1,328 complete simulated fills. Historical Deribit depth, one hour, January 1, 2024.
+
 Can a slow trend filter cushion equity losses after costs?
 
 [Open interactive demo](https://prashant-ambati.github.io/trend-ledger/)

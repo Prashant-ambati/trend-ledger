@@ -195,10 +195,48 @@
     #export {
       flex-shrink: 0;
     }
+
+    #replay {
+      margin: 20px 0;
+    }
+    #replay p {
+      font-size: 15px;
+      margin: 12px 0;
+    }
+    select {
+      color: var(--a);
+      background: #101722;
+      font: inherit;
+      padding: 6px;
+      border-radius: 7px;
+    }
+    .bars > div {
+      display: grid;
+      grid-template-columns: 65px auto 82px;
+      gap: 12px;
+      margin: 12px 0;
+      align-items: center;
+      font: 13px monospace;
+    }
+    .track {
+      position: relative;
+      height: 14px;
+    }
+    .track > * {
+      position: absolute;
+      left: 0;
+      height: 100%;
+      background: #53647c;
+      border-radius: 3px;
+    }
+    .track > b {
+      background: var(--a);
+    }
   </style>
   <header>
     PA / QUANT STUDIES &nbsp; 02
     <a href="https://github.com/Prashant-ambati/trend-ledger">SOURCE ↗</a>
+    <a href="#replay">C++ replay ↓</a>
   </header>
   <h1>Trend Ledger<span style="color: var(--a)">.</span></h1>
   <p>Can a slow trend filter cushion equity losses after costs?</p>
@@ -246,6 +284,65 @@
     <small id="interval"></small>
     <div class="scroll" tabindex="0"><table id="table"></table></div>
   </section>
+  <section id="replay">
+    <small style="color: var(--a)"
+      >03 / C++20 &nbsp; · &nbsp; DERIBIT BTC-PERPETUAL &nbsp; · &nbsp; 01 JAN
+      2024 &nbsp; 00–01 UTC</small
+    >
+    <h2>How much does chasing momentum cost?</h2>
+    <p>
+      Buy after a positive five-second midpoint change and sell after a negative
+      change. Skip ties. This separate intraday experiment measures execution
+      friction. The monthly equity strategy above uses a different asset and
+      time scale.
+    </p>
+    <label
+      >Order face
+      <select>
+        <option value="10000">$10,000</option>
+        <option value="100000" selected>$100,000</option>
+        <option value="500000">$500,000</option>
+        <option value="1000000">$1,000,000</option>
+      </select></label
+    >
+    <p>
+      Cost relative to decision midpoint ·
+      <span style="color: var(--a)">mean</span> and 99th percentile in basis
+      points
+    </p>
+    <div class="bars" aria-hidden="true"></div>
+    <div class="scroll" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Delay</th>
+            <th>Mean</th>
+            <th>Median</th>
+            <th>P95</th>
+            <th>P99</th>
+            <th>Worst 5%</th>
+            <th>Levels</th>
+            <th>Full</th>
+            <th>Partial</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p>
+      Precomputed replay of 1,159,266 depth updates. Independent hypothetical
+      orders consume visible liquidity only. Fees, feedback and queue position
+      excluded.
+    </p>
+    <small
+      >29.8 million feed rows/s · M2 in-memory updates only ·
+      <a href="https://github.com/Prashant-ambati/trend-ledger/tree/main/native"
+        >Methods and benchmark</a
+      >
+      · <a href="native/results.csv" download>CSV ↓</a></small
+    >
+  </section>
+  <script type="module" src="replay.mjs"></script>
   <footer>
     S&P 500 monthly average prices · Jan 1950 – Dec 2025 · excludes dividends
     and inflation. Monthly averages are proxies, not executable quotes.
