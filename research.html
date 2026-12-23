@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Trend Ledger · Quant studies</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1210px;
+      padding: 4vw;
+      background: #0b1017;
+      color: #edf2fa;
+      font: 15px/1.55 system-ui;
+      --a: #75edbb;
+    }
+    header,
+    footer,
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header,
+    footer {
+      font: 12px monospace;
+      letter-spacing: 1px;
+      color: var(--a);
+    }
+    a {
+      color: inherit;
+    }
+    h1 {
+      font-size: clamp(46px, 7vw, 92px);
+      letter-spacing: -0.065em;
+      line-height: 1;
+      margin: 48px 0 8px;
+    }
+    p,
+    footer,
+    small {
+      color: #adbbcc;
+    }
+    p {
+      margin: 0 0 30px;
+      font-size: 18px;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 3fr;
+      gap: 16px;
+    }
+    section,
+    aside,
+    article {
+      background: #131c27;
+      border: 1px solid #263242;
+      border-radius: 16px;
+      padding: 22px;
+    }
+    label {
+      display: block;
+      margin-top: 26px;
+      font-size: 14px;
+    }
+    output,
+    b {
+      float: right;
+      color: var(--a);
+      font: 16px monospace;
+    }
+    input {
+      width: 100%;
+      accent-color: var(--a);
+      margin: 12px 0;
+    }
+    button {
+      cursor: pointer;
+      color: var(--a);
+      background: none;
+      border: 1px solid #415063;
+      border-radius: 8px;
+      padding: 7px 12px;
+    }
+    article {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    strong {
+      display: block;
+      font-size: clamp(20px, 2.5vw, 34px);
+      letter-spacing: -0.04em;
+      font-weight: 550;
+    }
+    strong:first-child {
+      color: var(--a);
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 300px;
+      margin: 15px 0;
+    }
+    footer {
+      line-height: 1.6;
+      margin: 24px 0;
+      letter-spacing: 0;
+    }
+    #key {
+      font: 12px monospace;
+      margin: 12px 0 22px;
+    }
+    main > * {
+      min-width: 0;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 100%;
+      }
+      article,
+      aside {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      aside .bar {
+        grid-column: 1/-1;
+      }
+      label {
+        margin: 0;
+      }
+      section,
+      aside {
+        padding: 14px;
+      }
+    }
+
+    #research {
+      margin: 20px 0;
+    }
+    #summary {
+      color: var(--a);
+      font: 15px/1.6 monospace;
+      margin: 16px 0 6px;
+    }
+    #detail {
+      font-size: 15px;
+      max-width: 86ch;
+      margin: 0 0 12px;
+    }
+    h2 {
+      font-size: clamp(20px, 3vw, 30px);
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+    .scroll {
+      overflow: auto;
+      max-height: 330px;
+      margin-top: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      white-space: nowrap;
+      font: 13px monospace;
+      text-align: right;
+    }
+    td,
+    th {
+      padding: 12px;
+      border-bottom: 1px solid #32404e;
+    }
+    th {
+      position: sticky;
+      top: 0;
+      background: #202d3a;
+    }
+    td:first-child,
+    th:first-child {
+      text-align: left;
+      color: var(--a);
+    }
+    tr:hover {
+      background: #22303b;
+    }
+    button:disabled {
+      opacity: 0.5;
+    }
+    #export {
+      flex-shrink: 0;
+    }
+
+    #replay {
+      margin: 20px 0;
+    }
+    #replay p {
+      font-size: 15px;
+      margin: 12px 0;
+    }
+    select {
+      color: var(--a);
+      background: #101722;
+      font: inherit;
+      padding: 6px;
+      border-radius: 7px;
+    }
+    .bars > div {
+      display: grid;
+      grid-template-columns: 65px auto 82px;
+      gap: 12px;
+      margin: 12px 0;
+      align-items: center;
+      font: 13px monospace;
+    }
+    .track {
+      position: relative;
+      height: 14px;
+    }
+    .track > * {
+      position: absolute;
+      left: 0;
+      height: 100%;
+      background: #53647c;
+      border-radius: 3px;
+    }
+    .track > b {
+      background: var(--a);
+    }
+    @font-face {
+      font-family: display;
+      src: url(type/anton.woff2);
+    }
+    body {
+      --a: #c1ed56 !important;
+      background: #141313;
+    }
+    h1,
+    h2 {
+      font-family: display;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+    section,
+    article,
+    aside,
+    button {
+      border-radius: 0;
+    }
+    button {
+      min-height: 38px;
+    }
+    header {
+      flex-wrap: wrap;
+    }
+  </style>
+  <header>
+    PA / QUANT STUDIES &nbsp; 02
+    <a href="https://github.com/Prashant-ambati/trend-ledger">SOURCE ↗</a>
+    <a href="#replay">C++ replay ↓</a>
+  </header>
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0;
+      font-size: 14px;
+    "
+  >
+    <a href="./">Open workspace ↗</a
+    ><button id="copy">Copy scenario link</button>
+  </div>
+  <h1>Trend Ledger<span style="color: var(--a)">.</span></h1>
+  <p>Can a slow trend filter cushion equity losses after costs?</p>
+  <main>
+    <aside>
+      <div class="bar">
+        <a href="#research">Validation ↓</a><button id="reset">Reset</button>
+      </div>
+      <label
+        >Lookback · months<output></output
+        ><input type="range" min="2" max="36" value="10" /></label
+      ><label
+        >One-way cost · bp<output></output
+        ><input type="range" min="0" max="100" value="10" /></label
+      ><label
+        >First year<output></output
+        ><input type="range" min="1955" max="2020" value="2000"
+      /></label>
+    </aside>
+    <div>
+      <article aria-live="polite"></article>
+      <section>
+        <div class="bar">
+          Growth of $1 · log scale<button id="csv">CSV ↓</button>
+        </div>
+        <canvas aria-label="Growth of $1 · log scale"></canvas>
+        <div id="key"></div>
+        <small
+          >Hold the index above its moving average, otherwise hold cash. Signals
+          lag execution by one month. Cash earns zero. Costs apply on entry and
+          exit. Try starting in 2008 and then 2009.</small
+        >
+      </section>
+    </div>
+  </main>
+  <section id="research">
+    <div class="bar">
+      <a href="#research" style="color: var(--a); font: 13px monospace"
+        >02 / VALIDATION</a
+      ><button id="export" disabled>CSV ↓</button>
+    </div>
+    <h2 id="question"></h2>
+    <p id="detail"></p>
+    <div id="summary" aria-live="polite"></div>
+    <small id="interval"></small>
+    <div class="scroll" tabindex="0"><table id="table"></table></div>
+  </section>
+  <section id="replay">
+    <small style="color: var(--a)"
+      >03 / C++20 &nbsp; · &nbsp; DERIBIT BTC-PERPETUAL &nbsp; · &nbsp; 01 JAN
+      2024 &nbsp; 00–01 UTC</small
+    >
+    <h2>How much does chasing momentum cost?</h2>
+    <p>
+      Buy after a positive five-second midpoint change and sell after a negative
+      change. Skip ties. This separate intraday experiment measures execution
+      friction. The monthly equity strategy above uses a different asset and
+      time scale.
+    </p>
+    <label
+      >Order face
+      <select>
+        <option value="10000">$10,000</option>
+        <option value="100000" selected>$100,000</option>
+        <option value="500000">$500,000</option>
+        <option value="1000000">$1,000,000</option>
+      </select></label
+    >
+    <p>
+      Cost relative to decision midpoint ·
+      <span style="color: var(--a)">mean</span> and 99th percentile in basis
+      points
+    </p>
+    <div class="bars" aria-hidden="true"></div>
+    <div class="scroll" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>Delay</th>
+            <th>Mean</th>
+            <th>Median</th>
+            <th>P95</th>
+            <th>P99</th>
+            <th>Worst 5%</th>
+            <th>Levels</th>
+            <th>Full</th>
+            <th>Partial</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p>
+      Precomputed replay of 1,159,266 depth updates. Independent hypothetical
+      orders consume visible liquidity only. Fees, feedback and queue position
+      excluded.
+    </p>
+    <small
+      >29.8 million feed rows/s · M2 in-memory updates only ·
+      <a href="https://github.com/Prashant-ambati/trend-ledger/tree/main/native"
+        >Methods and benchmark</a
+      >
+      · <a href="native/results.csv" download>CSV ↓</a></small
+    >
+  </section>
+  <script type="module" src="replay.mjs"></script>
+  <footer>
+    S&P 500 monthly average prices · Jan 1950 – Dec 2025 · excludes dividends
+    and inflation. Monthly averages are proxies, not executable quotes.
+    Educational use only.
+  </footer>
+  <script type="module" src="app.mjs"></script>
+</html>

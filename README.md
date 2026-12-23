@@ -1,6 +1,28 @@
 # Trend Ledger
 
-**[Open the study](https://prashant-ambati.github.io/trend-ledger/)** · Set the sliders and replay size, then choose **Copy scenario link** to reproduce that configuration in another browser.
+**[Open application](https://prashant-ambati.github.io/trend-ledger/)** · [Research and validation](https://prashant-ambati.github.io/trend-ledger/research.html) · [Native benchmark](native/)
+
+Run a long-or-cash crossover backtest and audit the signal month, execution month, moving averages, costs and balance for every position change.
+
+[![Workspace preview](workspace.png)](https://prashant-ambati.github.io/trend-ledger/)
+
+## Workflow
+
+Start with the price versus ten-month moving average preset. Compare its terminal value with the six-versus-eighteen-month preset. Select the same costs, cash yield and dates for a controlled window comparison.
+
+For an interval ending at t, the averages end at t−2. A switch trades at t−1 and pays one-way basis points on account value. Cash earns an effective annual rate compounded monthly. The initial allocation is cash. No final liquidation. The passive series ignores fees. The chart is nominal USD. Monthly averages are proxies.
+
+Use **Import CSV** to load a single price series (24–2,400 consecutive months). The header must be `Date,Price`, `Date,Close` or `Date,SP500`. Dates must be ISO YYYY-MM-DD, prices positive, ascending by observation date. One row per month. The bundled price index excludes dividends and inflation. [Sample CSV](prices.csv).
+
+Run the analysis after editing inputs. **Save run** stores a copy in local browser storage. **Library** lets you restore, compare or remove saved runs. Export the chart and result table as CSV or print the report. **Export project** includes parameters and any imported prices in a JSON file. Use **Open file** on another device to reproduce the inputs. Keep files containing private data confidential. Clearing browser storage removes saved runs. There is no account sync, price feed or brokerage connection.
+
+## Run locally
+
+Serve the repository root with `python3 -m http.server 8000` and open http://localhost:8000. Run `node --test` with Node 20+. The app uses local modules and bundled fonts. No server-side processing or API keys. Educational analysis only.
+
+## Research archive
+
+The research view uses separate settings. Open it to change the original study inputs, copy a scenario link or inspect the C++ replay.
 
 [Explore the C++ replay](https://prashant-ambati.github.io/trend-ledger/#replay) · [Native code and benchmark](native/)
 
@@ -8,7 +30,7 @@
 
 Can a slow trend filter cushion equity losses after costs?
 
-[Open interactive demo](https://prashant-ambati.github.io/trend-ledger/)
+[Open research view](https://prashant-ambati.github.io/trend-ledger/research.html)
 
 Hold the index above its moving average, otherwise hold cash. Signals lag execution by one month. Cash earns zero. Costs apply on entry and exit. Try starting in 2008 and then 2009.
 
