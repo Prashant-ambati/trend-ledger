@@ -1,6 +1,6 @@
 # Trend Ledger
 
-**[Open application](https://prashant-ambati.github.io/trend-ledger/)** · [Research and validation](https://prashant-ambati.github.io/trend-ledger/research.html) · [Native benchmark](native/)
+[Standalone showcase](https://prashant-ambati.github.io/trend-ledger/showcase/) · **[Open application](https://prashant-ambati.github.io/trend-ledger/)** · [Research and validation](https://prashant-ambati.github.io/trend-ledger/research.html) · [Native benchmark](native/)
 
 Run a long-or-cash crossover backtest and audit the signal month, execution month, moving averages, costs and balance for every position change.
 
