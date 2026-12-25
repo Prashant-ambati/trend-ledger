@@ -258,6 +258,11 @@ function updateLibrary() {
       restore(item.state, item.data || sample, item.custom)
       $('#preset').value = ''
     })
+    act('Export JSON', () => exportProject(item.state, item.custom, item.data))
+    act('Export CSV', () => {
+      const saved = run(item.state, item.data || sample)
+      exportCsv('report', saved.heads, saved.details)
+    })
     act('Compare', () => {
       if (!valid) {
         $('#library').close()
@@ -405,7 +410,9 @@ else {
 }
 if (!mode || sample.length) restore(initial)
 $('#project').onclick = () => {
-  if (!valid) return
+  if (valid) exportProject(state, custom, prices)
+}
+function exportProject(state, custom, prices) {
   const csv = custom
     ? ['Date,Price', ...prices.map((row) => row.join(','))].join('\n')
     : null
